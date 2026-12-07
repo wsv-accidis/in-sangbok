@@ -1,18 +1,15 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
 	id 'com.android.application'
-	id 'org.jetbrains.kotlin.android'
 }
 
 android {
 	namespace 'se.insektionen.songbook'
+	compileSdk = 37
 
 	defaultConfig {
 		applicationId 'se.insektionen.songbook'
-		compileSdk 35
-		minSdkVersion 26
-		targetSdkVersion 35
+		minSdk 26
+		targetSdk 37
 		versionCode 11
 		versionName '1.10'
 		resourceConfigurations += ['en', 'sv']
@@ -25,7 +22,7 @@ android {
 	buildTypes {
 		release {
 			minifyEnabled false
-			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 		}
 	}
 
@@ -36,19 +33,13 @@ android {
 }
 
 dependencies {
-	implementation 'androidx.appcompat:appcompat:1.7.1'
-	implementation 'com.google.android.material:material:1.13.0'
-	implementation 'com.squareup.okhttp3:okhttp:5.3.2'
+	implementation 'androidx.appcompat:appcompat:1.8.0'
+	implementation 'com.google.android.material:material:1.14.0'
+	implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 }
 
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(17)
-	}
-}
-
-kotlin {
-	compilerOptions {
-		jvmTarget = JvmTarget.fromTarget("17")
 	}
 }
