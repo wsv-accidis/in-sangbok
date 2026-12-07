@@ -2,6 +2,7 @@ package se.insektionen.songbook.services
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 
 /**
  * Wrapper for Android shared preferences. Used to store application data between launches.
@@ -16,7 +17,7 @@ class Preferences(context: Context) {
     var songScaleFactor: Float
         get() = prefs.getFloat(SONG_SCALE_FACTOR, 1.0f)
         set(scaleFactor) {
-            prefs.edit().putFloat(SONG_SCALE_FACTOR, scaleFactor).apply()
+            prefs.edit { putFloat(SONG_SCALE_FACTOR, scaleFactor) }
         }
 
     var songbookSelection: SongbookSelection
@@ -24,7 +25,7 @@ class Preferences(context: Context) {
             prefs.getInt(SONGBOOK_SELECTION, SongbookSelection.DEFAULT.value)
         )
         set(selection) {
-            prefs.edit().putInt(SONGBOOK_SELECTION, selection.value).apply()
+            prefs.edit { putInt(SONGBOOK_SELECTION, selection.value) }
         }
 
     companion object {

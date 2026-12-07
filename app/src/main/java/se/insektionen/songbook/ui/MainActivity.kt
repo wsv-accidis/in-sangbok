@@ -28,22 +28,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navigationView: NavigationView
     private var optionsMenu: HasMenu? = null
 
-    override fun onBackPressed() {
-        if (navigationDrawer.isDrawerOpen(GravityCompat.START)) {
-            navigationDrawer.closeDrawer(GravityCompat.START)
-        } else {
-            // Pressing back from About/Selection ALWAYS opens and reloads the song list
-            val fragment = supportFragmentManager.findFragmentById(R.id.container)
-            if (isFragment(fragment, AboutFragment::class) ||
-                isFragment(fragment, SelectionFragment::class)
-            ) {
-                openFragment(SongbookFragment())
-            } else {
-                super.onBackPressed()
-            }
-        }
-    }
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean =
         if (null != optionsMenu) {
             menuInflater.inflate(optionsMenu!!.menu, menu)
